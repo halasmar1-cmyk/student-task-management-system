@@ -1,0 +1,27 @@
+CREATE DATABASE StudentTaskManagementDB;
+GO
+
+USE StudentTaskManagementDB;
+GO
+
+CREATE TABLE Users (
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(150) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(255) NOT NULL,
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME()
+);
+
+CREATE TABLE Tasks (
+    TaskID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+    Title NVARCHAR(200) NOT NULL,
+    Description NVARCHAR(MAX),
+    DueDate DATE,
+    Priority NVARCHAR(20) DEFAULT 'Medium',
+    Status NVARCHAR(20) DEFAULT 'Pending',
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME(),
+
+    CONSTRAINT FK_Tasks_Users
+        FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
