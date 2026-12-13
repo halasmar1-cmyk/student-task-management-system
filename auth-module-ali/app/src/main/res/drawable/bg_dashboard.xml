@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="800dp"
+    android:viewportWidth="360"
+    android:viewportHeight="800">
+
+    <!-- Main background -->
+    <path
+        android:fillColor="#F1F6FF"
+        android:pathData="M0,0 L360,0 L360,800 L0,800 Z"/>
+
+    <!-- Light blue wave -->
+    <path
+        android:fillColor="#B9D6FF"
+        android:pathData="M0,730 C90,705 130,755 210,735 C275,720 310,700 360,715 L360,800 L0,800 Z"/>
+
+    <!-- Medium blue wave -->
+    <path
+        android:fillColor="#78AEF5"
+        android:pathData="M0,755 C85,720 145,770 220,755 C285,740 320,720 360,735 L360,800 L0,800 Z"/>
+
+    <!-- Dark blue wave -->
+    <path
+        android:fillColor="#176BFF"
+        android:pathData="M0,780 C85,745 145,790 225,775 C285,755 325,745 360,755 L360,800 L0,800 Z"/>
+
+</vector>
