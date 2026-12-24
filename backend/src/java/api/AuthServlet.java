@@ -23,6 +23,20 @@ public class AuthServlet extends HttpServlet {
         JsonObject out = new JsonObject();
 
         String action = req.getParameter("action");
+                if ("logout".equals(action)) {
+
+            HttpSession session = req.getSession(false);
+
+            if (session != null) {
+                session.invalidate();
+            }
+
+            out.addProperty("status", "success");
+            out.addProperty("message", "Logged out successfully");
+
+            resp.getWriter().write(out.toString());
+            return;
+        }
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String name = req.getParameter("name");
