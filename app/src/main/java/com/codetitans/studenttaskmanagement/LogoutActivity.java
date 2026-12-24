@@ -3,8 +3,11 @@ package com.codetitans.studenttaskmanagement;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import org.json.JSONObject;
 
 public class LogoutActivity extends AppCompatActivity {
 
@@ -17,6 +20,7 @@ public class LogoutActivity extends AppCompatActivity {
         setContentView(R.layout.activity_logout);
 
         sessionManager = new SessionManager(this);
+        sessionManager.restoreSession();
 
         Button btnLogout = findViewById(R.id.btnLogout);
         Button btnCancel = findViewById(R.id.btnCancel);
@@ -25,21 +29,54 @@ public class LogoutActivity extends AppCompatActivity {
 
         btnLogout.setOnClickListener(v -> {
 
-            sessionManager.clear();
+            btnLogout.setEnabled(false);
+            btnCancel.setEnabled(false);
 
-            Intent intent = new Intent(
-                    LogoutActivity.this,
-                    LoginActivity.class
-            );
+            ApiClient.logout(new ApiClient.Callback() {
 
-            intent.addFlags(
-                    Intent.FLAG_ACTIVITY_NEW_TASK |
-                            Intent.FLAG_ACTIVITY_CLEAR_TASK
-            );
+                @Override
+                public void onSuccess(JSONObject response, String cookie) {
 
-            startActivity(intent);
+                    sessionManager.clear();
 
-            finish();
+                    Toast.makeText(
+                            LogoutActivity.this,
+                            "Logged out successfully",
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    openLogin();
+                }
+
+                @Override
+                public void onError(String message) {
+
+                    btnLogout.setEnabled(true);
+                    btnCancel.setEnabled(true);
+
+                    Toast.makeText(
+                            LogoutActivity.this,
+                            message,
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
+            });
         });
+    }
+
+    private void openLogin() {
+
+        Intent intent = new Intent(
+                LogoutActivity.this,
+                LoginActivity.class
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+        finish();
     }
 }
