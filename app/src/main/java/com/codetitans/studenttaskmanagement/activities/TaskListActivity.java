@@ -22,6 +22,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
+
+import com.codetitans.studenttaskmanagement.utils.NotificationHelper;
 
 public class TaskListActivity extends AppCompatActivity {
 
@@ -55,6 +64,8 @@ public class TaskListActivity extends AppCompatActivity {
         loadSampleTasks();
         setupListeners();
         applyFiltersAndSort();
+        requestNotificationPermissionIfNeeded();
+        checkAndNotifyOverdueTasks();
     }
 
     private void setupSpinners() {
@@ -175,5 +186,38 @@ public class TaskListActivity extends AppCompatActivity {
         t3.setPriority("LOW");
         t3.setStatus("COMPLETED");
         allTasks.add(t3);
+    }
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    checkAndNotifyOverdueTasks();
+                }
+            });
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            int status = ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS);
+            if (status != PackageManager.PERMISSION_GRANTED) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
+    }
+
+    private void checkAndNotifyOverdueTasks() {
+        int overdueCount = 0;
+        for (Task task : allTasks) {
+            boolean isCompleted = "COMPLETED".equalsIgnoreCase(task.getStatus());
+            if (!isCompleted && task.getDueDate() != null && task.getDueDate().compareTo("2026-12-28") < 0) {
+                overdueCount++;
+            }
+        }
+        if (overdueCount > 0) {
+            NotificationHelper.showOverdueNotification(
+                    this,
+                    1001,
+                    "مهام متأخرة",
+                    "لديك " + overdueCount + " مهمة تجاوزت موعد التسليم"
+            );
+        }
     }
 }
