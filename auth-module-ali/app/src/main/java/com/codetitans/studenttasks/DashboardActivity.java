@@ -10,60 +10,82 @@ import androidx.appcompat.app.AppCompatActivity;
 public class DashboardActivity extends AppCompatActivity {
 
     private SessionManager sessionManager;
+    private TextView tvWelcome;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_dashboard);
 
         sessionManager = new SessionManager(this);
-
         sessionManager.restoreSession();
 
-
         if (!sessionManager.isLoggedIn()) {
-
             returnToLogin();
-
             return;
         }
 
-        TextView tvWelcome =
-                findViewById(R.id.tvWelcome);
+        // Initialize views
+        Button btnProfile = findViewById(R.id.btnProfile);
+        Button btnSettings = findViewById(R.id.btnSettings);
+        Button btnLogout = findViewById(R.id.btnLogout);
+        Button btnCancel = findViewById(R.id.btnCancel);
+        Button btnAddTask = findViewById(R.id.btnAddTask);
 
-        Button btnLogout =
-                findViewById(R.id.btnLogout);
+        tvWelcome = findViewById(R.id.tvWelcome);
 
-        Button btnCancel =
-                findViewById(R.id.btnCancel);
+        // Profile
+        btnProfile.setOnClickListener(v -> {
+            startActivity(
+                    new Intent(this, ProfileActivity.class)
+            );
+        });
 
+        // Settings
+        btnSettings.setOnClickListener(v -> {
+            startActivity(
+                    new Intent(this, SettingsActivity.class)
+            );
+        });
 
-        tvWelcome.setText(
-                "Welcome back, " + sessionManager.getName()
-        );
+        // Logout
+        btnLogout.setOnClickListener(v -> {
+            startActivity(
+                    new Intent(this, LogoutActivity.class)
+            );
+        });
 
+        // Cancel
+        btnCancel.setOnClickListener(v -> finish());
 
-        btnLogout.setOnClickListener(v ->
+        // Add New Task
+        btnAddTask.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    DashboardActivity.this,
+                    AddTaskActivity.class
+            );
+            startActivity(intent);
+        });
+    }
 
-                startActivity(
-                        new Intent(
-                                this,
-                                LogoutActivity.class
-                        )
-                )
-        );
+    @Override
+    protected void onResume() {
+        super.onResume();
 
+        if (sessionManager != null && tvWelcome != null) {
+            String name = sessionManager.getName();
 
-        btnCancel.setOnClickListener(v ->
-                finish());
+            if (name == null || name.trim().isEmpty()) {
+                name = "Student";
+            }
+
+            tvWelcome.setText("Welcome back, " + name);
+        }
     }
 
     private void returnToLogin() {
-
         Intent intent = new Intent(
-                this,
+                DashboardActivity.this,
                 LoginActivity.class
         );
 
@@ -73,7 +95,6 @@ public class DashboardActivity extends AppCompatActivity {
         );
 
         startActivity(intent);
-
         finish();
     }
 }

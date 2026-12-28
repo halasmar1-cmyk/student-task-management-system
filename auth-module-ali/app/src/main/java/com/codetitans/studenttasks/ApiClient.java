@@ -31,7 +31,7 @@ public final class ApiClient {
 
     private static volatile String sessionCookie = "";
 
-    private ApiClient() { }
+    private ApiClient() {}
 
     public interface Callback {
         void onSuccess(JSONObject response, String cookie);
@@ -50,7 +50,6 @@ public final class ApiClient {
         sessionCookie = "";
     }
 
-    // Register
     public static void register(
             String name,
             String email,
@@ -67,7 +66,6 @@ public final class ApiClient {
         post("/api/auth", data, callback);
     }
 
-    // Login
     public static void login(
             String email,
             String password,
@@ -82,7 +80,6 @@ public final class ApiClient {
         post("/api/auth", data, callback);
     }
 
-    // General POST request
     public static void post(
             String endpoint,
             Map<String, String> values,
@@ -90,7 +87,7 @@ public final class ApiClient {
 
         if (callback == null) {
             throw new IllegalArgumentException(
-                    "Callback is required.");
+                    "Callback is required");
         }
 
         EXECUTOR.execute(() -> {
@@ -98,7 +95,6 @@ public final class ApiClient {
             HttpURLConnection connection = null;
 
             try {
-
                 String normalizedEndpoint =
                         endpoint.startsWith("/")
                                 ? endpoint
@@ -123,26 +119,24 @@ public final class ApiClient {
                         "Accept",
                         "application/json");
 
-                String cookieBeforeRequest = sessionCookie;
+                String oldCookie = sessionCookie;
 
-                if (!cookieBeforeRequest.isEmpty()) {
+                if (!oldCookie.isEmpty()) {
                     connection.setRequestProperty(
-                            "Cookie",
-                            cookieBeforeRequest);
+                            "Cookie", oldCookie);
                 }
 
                 StringBuilder form = new StringBuilder();
 
-                for (Map.Entry<String, String> entry
-                        : values.entrySet()) {
+                for (Map.Entry<String, String> entry :
+                        values.entrySet()) {
 
                     if (form.length() > 0) {
                         form.append('&');
                     }
 
                     form.append(URLEncoder.encode(
-                            entry.getKey(),
-                            StandardCharsets.UTF_8.name()));
+                            entry.getKey(), "UTF-8"));
 
                     form.append('=');
 
@@ -150,7 +144,7 @@ public final class ApiClient {
                             entry.getValue() == null
                                     ? ""
                                     : entry.getValue(),
-                            StandardCharsets.UTF_8.name()));
+                            "UTF-8"));
                 }
 
                 byte[] body = form.toString().getBytes(
@@ -163,8 +157,7 @@ public final class ApiClient {
                     output.flush();
                 }
 
-                int statusCode =
-                        connection.getResponseCode();
+                int statusCode = connection.getResponseCode();
 
                 InputStream stream =
                         (statusCode >= 200 && statusCode < 400)
@@ -173,8 +166,13 @@ public final class ApiClient {
 
                 String responseText = readStream(stream);
 
-                JSONObject json =
-                        new JSONObject(responseText);
+                JSONObject json;
+
+                try {
+                    json = new JSONObject(responseText);
+                } catch (Exception e) {
+                    json = new JSONObject();
+                }
 
                 String responseCookie =
                         extractJSessionId(
@@ -182,25 +180,34 @@ public final class ApiClient {
 
                 String effectiveCookie =
                         responseCookie.isEmpty()
-                                ? cookieBeforeRequest
+                                ? oldCookie
                                 : responseCookie;
 
                 if (statusCode < 200 || statusCode >= 300) {
 
                     String message = json.optString(
                             "message",
-                            "HTTP error: " + statusCode);
+                            "HTTP Error: " + statusCode);
 
-                    postError(callback, message);
+                    if (message.isEmpty()) {
+                        message = "HTTP Error: " + statusCode;
+                    }
+
+                    postError(callback,
+                            message + " (HTTP " + statusCode + ")");
 
                 } else if (!"success".equalsIgnoreCase(
                         json.optString("status"))) {
 
-                    postError(
-                            callback,
-                            json.optString(
-                                    "message",
-                                    "The server rejected the request."));
+                    String message = json.optString(
+                            "message",
+                            "Server returned an unsuccessful response.");
+
+                    if (message.isEmpty()) {
+                        message = "Server returned an unsuccessful response.";
+                    }
+
+                    postError(callback, message);
 
                 } else {
 
@@ -213,8 +220,7 @@ public final class ApiClient {
 
                     MAIN.post(() ->
                             callback.onSuccess(
-                                    result,
-                                    resultCookie));
+                                    result, resultCookie));
                 }
 
             } catch (Exception e) {
@@ -222,8 +228,7 @@ public final class ApiClient {
                 String message = e.getMessage();
 
                 if (message == null || message.trim().isEmpty()) {
-                    message =
-                            "Could not connect to server. Check Tomcat and the API URL.";
+                    message = "Could not connect to server. Check Tomcat, API URL and network.";
                 }
 
                 postError(callback, message);
@@ -241,23 +246,22 @@ public final class ApiClient {
             Callback callback,
             String message) {
 
-        final String safeMessage =
-                (message == null || message.trim().isEmpty())
+        String safeMessage =
+                message == null || message.trim().isEmpty()
                         ? "Request failed."
                         : message;
 
-        MAIN.post(() ->
-                callback.onError(safeMessage));
+        MAIN.post(() -> callback.onError(safeMessage));
     }
 
     private static String extractJSessionId(
-            String setCookieHeader) {
+            String header) {
 
-        if (setCookieHeader == null) {
+        if (header == null) {
             return "";
         }
 
-        String[] parts = setCookieHeader.split(";");
+        String[] parts = header.split(";");
 
         for (String part : parts) {
 

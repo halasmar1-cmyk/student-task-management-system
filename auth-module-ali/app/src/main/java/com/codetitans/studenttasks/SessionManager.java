@@ -44,7 +44,13 @@ public class SessionManager {
 
         ApiClient.setSessionCookie(cookie);
     }
+    public void saveProfile(String name, String email) {
+        preferences.edit().putString(KEY_NAME, name).putString("user_email", email).apply();
+    }
 
+    public String getEmail() {
+        return preferences.getString("user_email", "");
+    }
     public String getCookie() {
         return preferences.getString(KEY_COOKIE, "");
     }

@@ -137,6 +137,7 @@ public class LoginActivity extends AppCompatActivity {
                 int userId = response.optInt("userId", -1);
 
                 sessionManager.save(name, userId, cookie);
+                sessionManager.saveProfile(name, email);
 
                 Toast.makeText(
                         LoginActivity.this,
