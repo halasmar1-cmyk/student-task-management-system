@@ -14,7 +14,7 @@
         android:layout_gravity="bottom"
         android:contentDescription="@null"
         android:scaleType="fitXY"
-        android:src="@drawable/wave_bottom" />
+        android:src="@drawable/bg_auth" />
 
     <ScrollView
         android:id="@+id/dashboardScroll"
