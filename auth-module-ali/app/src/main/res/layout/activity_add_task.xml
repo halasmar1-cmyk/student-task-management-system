@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dashboard"
+    android:fitsSystemWindows="true">
+
+    <!-- Bottom Waves -->
+    <ImageView
+        android:id="@+id/ivBottomWaves"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_gravity="bottom"
+        android:scaleType="fitXY"
+        android:contentDescription="@null"
+        android:src="@drawable/bg_auth" />
+
+    <!-- Main Scroll -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="9dp"
+            android:paddingBottom="12dp">
+
+            <!-- Back Button -->
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="9dp"
+                android:src="@drawable/ic_back"
+                android:contentDescription="Back"
+                android:background="@drawable/bg_dashboard_card"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:elevation="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Add New Task"
+                        android:textColor="#071D56"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Create and organize your tasks"
+                        android:textColor="#77788D"
+                        android:textSize="11sp" />
+
+                    <View
+                        android:layout_width="38dp"
+                        android:layout_height="3dp"
+                        android:layout_marginTop="6dp"
+                        android:background="#155CEB" />
+
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_settings_icon">
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_add_dashboard"
+                        android:contentDescription="@null"
+                        app:tint="#155CEB" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- Task Information Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:elevation="3dp"
+                android:orientation="vertical"
+                android:padding="13dp">
+
+                <!-- Section Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Task Information"
+                    android:textColor="#071D56"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Task Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:text="Task Title"
+                    android:textColor="#071D56"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etTaskTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/bg_dashboard_cancel"
+                    android:hint="Enter task title"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:textColor="#071D56"
+                    android:textColorHint="#9296A5"
+                    android:textSize="12sp"
+                    android:maxLines="1" />
+
+                <!-- Description -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:text="Description / Notes"
+                    android:textColor="#071D56"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etTaskDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/bg_dashboard_cancel"
+                    android:gravity="top|start"
+                    android:hint="Write task details..."
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:padding="10dp"
+                    android:textColor="#071D56"
+                    android:textColorHint="#9296A5"
+                    android:textSize="12sp" />
+
+                <!-- Due Date -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:text="Due Date"
+                    android:textColor="#071D56"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/btnDueDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/bg_dashboard_cancel"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar"
+                        android:contentDescription="Calendar" />
+
+                    <TextView
+                        android:id="@+id/tvDueDate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:text="Select due date"
+                        android:textColor="#9296A5"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <!-- Priority -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:text="Priority"
+                    android:textColor="#071D56"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerPriority"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/bg_dashboard_cancel"
+                    android:paddingStart="7dp"
+                    android:paddingEnd="7dp"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+            <!-- End Task Information Card -->
+
+
+            <!-- Separate Buttons Layout -->
+            <LinearLayout
+                android:id="@+id/layoutTaskActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:orientation="vertical">
+
+                <!-- Save Task Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSaveTask"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_dashboard_button"
+                    android:text="Save Task"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <!-- Cancel Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnCancelTask"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/bg_dashboard_cancel"
+                    android:text="Cancel"
+                    android:textAllCaps="false"
+                    android:textColor="#071D56"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+            </LinearLayout>
+            <!-- End Separate Buttons Layout -->
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>

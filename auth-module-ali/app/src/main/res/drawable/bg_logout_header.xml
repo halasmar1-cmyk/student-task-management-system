@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Main Background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F3F7FF"/>
+        </shape>
+    </item>
+
+    <!-- Light Blue Top Background -->
+    <item
+        android:gravity="top"
+        android:height="105dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#E6F0FF"/>
+        </shape>
+    </item>
+
+</layer-list>

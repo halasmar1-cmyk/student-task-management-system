@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.StudentTasks" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+    </style>
+
+    <style name="Theme.StudentTasks" parent="Base.Theme.StudentTasks">
+        <item name="colorPrimary">#1260E8</item>
+    </style>
+</resources>
